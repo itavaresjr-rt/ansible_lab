@@ -1,0 +1,21 @@
+---
+- name: Hello World Playbook
+  #Will run on all servers from the specified group from hosts.ini:
+  hosts: SQLServers 
+  #When you want to run against only one server. Add a server_name variable in the extra variables section from the template:
+  #hosts: "{{server_name}}" 
+  gather_facts: false #false to speed up if no facts needed. true by default
+  vars: 
+    # variables only for this playbook go here
+    message: "Hello, World!"
+  tasks:
+    # Will echo Hello, World! on the target servers and print the output to the Ansible job log.
+    - name: Hello World
+      ansible.windows.win_shell: |
+        echo "{{ message }}"
+      register: hello_output
+      ignore_errors: true
+
+    - name: Show message output
+      ansible.builtin.debug:
+        var: hello_output.stdout_lines

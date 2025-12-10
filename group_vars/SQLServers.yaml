@@ -1,0 +1,7 @@
+#Variables only for the SQLServers group go here.
+login_port: 1433
+
+#Variables for mssql_script module that doesn't work yet
+login_host: "CGI-DBASCHED02"
+login_user: "simple"
+login_password: "test1234"

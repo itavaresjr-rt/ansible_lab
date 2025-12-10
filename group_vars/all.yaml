@@ -1,0 +1,15 @@
+#Variables shared by all hosts go in all.yaml
+script: "SELECT @@VERSION;"
+
+# This will fetch the domain username and password from the credential set in the project
+ansible_user: '{{ lookup("vars", "win_domain_username") }}'
+ansible_password: '{{ lookup("vars", "win_domain_password") }}'
+ 
+# winrm connection settings
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_winrm_kerberos_delegation: true
+ansible_winrm_server_cert_validation: "ignore"
+ansible_winrm_connection_timeout: 300
+ansible_winrm_scheme: "http"
+ansible_port: 5985
